@@ -1,0 +1,414 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: radial-gradient(
+        circle at center,
+        #17176b,
+        #05051f 75%
+    );
+    color: white;
+    min-height: 100vh;
+}
+
+/* Header */
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(90deg, #08083b, #252580);
+    border-bottom: 3px solid #ffcc00;
+}
+
+header h1 {
+    color: #ffcc00;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #ccc;
+}
+
+/* Lifelines */
+
+.lifelines {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.lifelines button {
+    width: 100px;
+    min-height: 75px;
+    background: #101055;
+    border: 2px solid #ffcc00;
+    color: #ffcc00;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.lifelines button i {
+    font-size: 25px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.lifelines button span {
+    font-size: 12px;
+}
+
+.lifelines button:hover:not(:disabled) {
+    background: #ffcc00;
+    color: black;
+    transform: translateY(-5px);
+}
+
+.lifelines button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Main Container */
+
+.container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.game-area {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Logo */
+
+.logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.logo-circle {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 5px solid #07092c;
+
+    background: radial-gradient(
+        circle,
+        #3333aa,
+        #08083b
+    );
+     
+    overflow: hidden;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 0 35px #e5e4e270;
+}
+
+
+.logo-circle img {
+    width: 170%;
+    height: 170%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Question Frame */
+
+.question-box {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+
+    background: linear-gradient(
+        135deg,
+        #09094d,
+        #24247e,
+        #09094d
+    );
+
+    padding: 30px;
+    border: 3px solid #ffcc00;
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 25px #ffcc0040,
+        inset 0 0 25px #0008;
+
+    text-align: center;
+}
+
+.question-number {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #ffcc00;
+    color: black;
+    font-weight: bold;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+/* Question Text */
+
+.question-box h2 {
+    background: #070736;
+    padding: 22px;
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+    font-size: 21px;
+    line-height: 1.5;
+    min-height: 100px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Options */
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.options button {
+    background: #10105b;
+    color: white;
+
+    padding: 18px 15px;
+    border: 2px solid #d4af37;
+    border-radius: 30px;
+
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    overflow-wrap: anywhere;
+}
+
+.options button:hover:not(:disabled) {
+    background: #ffcc00;
+    color: black;
+    transform: scale(1.02);
+}
+
+.options button.correct {
+    background: #16a34a;
+    color: white;
+    border-color: #22c55e;
+}
+
+.options button.wrong {
+    background: #dc2626;
+    color: white;
+    border-color: #ef4444;
+}
+
+.options button:disabled {
+    cursor: not-allowed;
+}
+
+/* Message */
+
+#message {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    min-height: 25px;
+}
+
+/* Control Buttons */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.controls button {
+    padding: 12px 22px;
+    background: #ffcc00;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.controls button:hover:not(:disabled) {
+    background: white;
+}
+
+.controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Prize Money */
+
+.money-list {
+    width: 250px;
+    flex-shrink: 0;
+    background: #08082e;
+    padding: 20px;
+    border: 2px solid #ffcc00;
+    border-radius: 18px;
+    align-self: flex-start;
+}
+
+.money-list h2 {
+    color: #ffcc00;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.money-list ul {
+    list-style: none;
+}
+
+.money-list li {
+    padding: 12px;
+    margin-bottom: 7px;
+    background: #17175a;
+    border: 1px solid #37379a;
+    border-radius: 8px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+/* Current Question Prize */
+
+.money-list li.active {
+    background: #ffcc00;
+    color: black;
+    font-weight: bold;
+    transform: scale(1.04);
+    box-shadow: 0 0 15px #ffcc00;
+}
+
+/* Won Prize */
+
+.money-list li.won {
+    background: #15803d;
+    border-color: #22c55e;
+    color: white;
+    font-weight: bold;
+}
+
+/* Winning Amount */
+
+.total-prize {
+    text-align: center;
+    padding: 18px;
+    margin-top: 20px;
+    border-top: 2px solid #ffcc00;
+}
+
+.total-prize p {
+    color: #ccc;
+    margin-bottom: 10px;
+}
+
+.total-prize h3 {
+    color: #ffcc00;
+    font-size: 24px;
+}
+
+/* Lifeline Result */
+
+.lifeline-result {
+    max-width: 700px;
+    margin: 15px auto;
+    text-align: center;
+    color: #ffcc00;
+    font-size: 17px;
+    padding: 10px;
+}
+
+/* Footer */
+
+footer {
+    background: #05051f;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-top: 2px solid #ffcc00;
+    color: #ccc;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    .money-list {
+        width: 100%;
+    }
+
+    .money-list ul {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .money-list li {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 550px) {
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    .question-box {
+        padding: 18px;
+    }
+
+    .question-box h2 {
+        font-size: 17px;
+    }
+
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    .logo-circle {
+        width: 140px;
+        height: 140px;
+    }
+
+    .logo-circle h2 {
+        font-size: 40px;
+    }
+
+    .money-list ul {
+        grid-template-columns: 1fr 1fr;
+    }
+}

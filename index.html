@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KBC Quiz Game</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>KAUN BANEGA CROREPATI</h1>
+        <p>Play • Learn • Win</p>
+    </header>
+
+    <!-- Lifelines -->
+    <div class="lifelines">
+
+        <button id="fiftyBtn"
+                onclick="fiftyFifty()"
+                title="50-50"
+                aria-label="50-50 Lifeline">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span>50-50</span>
+        </button>
+
+        <button id="audienceBtn"
+                onclick="audiencePoll()"
+                title="Audience Poll"
+                aria-label="Audience Poll">
+            <i class="fa-solid fa-users"></i>
+            <span>Audience</span>
+        </button>
+
+        <button id="phoneBtn"
+                onclick="phoneFriend()"
+                title="Phone a Friend"
+                aria-label="Phone a Friend">
+            <i class="fa-solid fa-phone"></i>
+            <span>Phone</span>
+        </button>
+
+    </div>
+
+    <!-- Main Game -->
+    <main class="container">
+
+        <div class="game-area">
+
+            <!-- Game Logo -->
+            <div class="logo">
+                <div class="logo-circle">
+                    <img src="https://mir-s3-cdn-cf.behance.net/projects/404/4fe264240982665.Y3JvcCwxMzgwLDEwODAsMjcwLDA.jpg" alt="KBC Logo">
+                </div>
+            </div>
+
+            <!-- Question Frame -->
+            <div class="question-box">
+
+                <div class="question-number" id="questionNumber">
+                    Question 1 of 10
+                </div>
+
+                <h2 id="question">
+                    Question will appear here
+                </h2>
+
+                <div class="options">
+
+                    <button onclick="checkAnswer(0)" id="option0"></button>
+
+                    <button onclick="checkAnswer(1)" id="option1"></button>
+
+                    <button onclick="checkAnswer(2)" id="option2"></button>
+
+                    <button onclick="checkAnswer(3)" id="option3"></button>
+
+                </div>
+
+                <p id="message" role="status" aria-live="polite"></p>
+
+                <div class="controls">
+
+                    <button id="nextBtn" onclick="nextQuestion()">
+                        Next Question
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <button onclick="restartGame()">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        Restart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Prize Money List -->
+        <aside class="money-list">
+
+            <h2>
+                <i class="fa-solid fa-trophy"></i>
+                Prize Money
+            </h2>
+
+            <ul id="prizeList">
+
+                <li data-level="10">10. ₹7,00,00,000</li>
+                <li data-level="9">9. ₹50,00,000</li>
+                <li data-level="8">8. ₹25,00,000</li>
+                <li data-level="7">7. ₹12,50,000</li>
+                <li data-level="6">6. ₹6,40,000</li>
+                <li data-level="5">5. ₹3,20,000</li>
+                <li data-level="4">4. ₹1,60,000</li>
+                <li data-level="3">3. ₹80,000</li>
+                <li data-level="2">2. ₹40,000</li>
+                <li data-level="1">1. ₹10,000</li>
+
+            </ul>
+
+            <div class="total-prize">
+                <p>Current Winning</p>
+                <h3 id="winningAmount">₹0</h3>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <div id="lifelineResult" class="lifeline-result"
+         role="status" aria-live="polite"></div>
+
+    <footer>
+        <p>© 2026 KBC Quiz Game | Developed by Yash Patel</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
